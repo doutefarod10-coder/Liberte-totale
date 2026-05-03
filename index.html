@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Liberté Totale — Formation de Farod Douté</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --gold: #E8A838;
+  --gold2: #F5D77E;
+  --dark: #0A0A0F;
+  --card: #10101A;
+  --border: #1E1E2E;
+  --text: #F0EDE8;
+  --muted: #8A8590;
+  --body: #C8C3BB;
+}
+html { scroll-behavior: smooth; }
+body {
+  background: var(--dark);
+  color: var(--text);
+  font-family: 'Lora', serif;
+  min-height: 100vh;
+}
+
+/* ===== LOGIN PAGE ===== */
+#login-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(ellipse at top, #111128 0%, #0A0A0F 60%);
+  position: relative;
+  overflow: hidden;
+}
+#login-page::before {
+  content: '';
+  position: absolute;
+  top: -200px; left: 50%;
+  transform: translateX(-50%);
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(232,168,56,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.login-box {
+  width: 100%; max-width: 420px;
+  background: #0E0E18;
+  border: 1px solid #1E1E2E;
+  border-radius: 24px;
+  padding: 44px 36px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+.login-icon { font-size: 48px; margin-bottom: 20px; }
+.login-badge {
+  display: inline-block;
+  background: rgba(232,168,56,0.1);
+  border: 1px solid rgba(232,168,56,0.3);
+  border-radius: 20px; padding: 5px 16px;
+  font-size: 11px; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--gold);
+  font-family: 'DM Sans', sans-serif;
+  margin-bottom: 20px;
+}
+.login-box h1 {
+  font-size: 28px; font-weight: 700;
+  margin-bottom: 8px; line-height: 1.2;
+}
+.login-box h1 span { color: var(--gold); }
+.login-box p {
+  font-size: 15px; color: var(--muted);
+  line-height: 1.7; margin-bottom: 32px;
+}
+.input-wrap {
+  position: relative; margin-bottom: 16px;
+}
+.input-wrap input {
+  width: 100%; padding: 16px 20px;
+  background: #141420;
+  border: 1px solid #2A2A3A;
+  border-radius: 12px;
+  color: var(--text);
+  font-size: 16px;
+  font-family: 'DM Sans', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+  letter-spacing: 2px;
+  text-align: center;
+}
+.input-wrap input:focus { border-color: var(--gold); }
+.input-wrap input::placeholder { letter-spacing: 0; color: #444; }
+.btn-login {
+  width: 100%; padding: 18px;
+  background: linear-gradient(135deg, var(--gold), #D4922E);
+  color: #0A0A0F;
+  border: none; border-radius: 12px;
+  font-size: 16px; font-weight: 700;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: opacity 0.2s, transform 0.15s;
+  margin-bottom: 16px;
+}
+.btn-login:hover { opacity: 0.92; }
+.btn-login:active { transform: scale(0.98); }
+.login-error {
+  background: rgba(192,57,43,0.15);
+  border: 1px solid rgba(192,57,43,0.4);
+  border-radius: 10px; padding: 12px;
+  color: #E74C3C; font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  margin-bottom: 16px; display: none;
+}
+.login-divider {
+  font-size: 13px; color: #444;
+  font-family: 'DM Sans', sans-serif;
+  margin: 20px 0 16px;
+}
+.btn-buy {
+  width: 100%; padding: 16px;
+  background: transparent;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  color: var(--gold);
+  font-size: 15px; font-weight: 600;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s;
+  text-decoration: none;
+  display: block;
+}
+.btn-buy:hover {
+  background: rgba(232,168,56,0.08);
+}
+.login-footer {
+  margin-top: 28px;
+  font-size: 13px; color: #333;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ===== SALE PAGE ===== */
+#sale-page { display: none; }
+.sale-hero {
+  background: linear-gradient(160deg, #0D0D1A 0%, #111128 60%, #0A0A14 100%);
+  padding: 60px 24px 52px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+.sale-hero h1 {
+  font-size: clamp(36px, 8vw, 56px);
+  font-weight: 700; line-height: 1.12;
+  margin-bottom: 20px;
+}
+.sale-hero h1 span { color: var(--gold); }
+.sale-hero .subtitle {
+  font-size: 18px; color: var(--muted);
+  max-width: 440px; margin: 0 auto 40px;
+  line-height: 1.8;
+}
+.price-card {
+  max-width: 360px; margin: 0 auto;
+  background: rgba(232,168,56,0.08);
+  border: 1px solid rgba(232,168,56,0.3);
+  border-radius: 20px; padding: 32px;
+}
+.price-amount {
+  font-size: 48px; font-weight: 700;
+  color: var(--gold); line-height: 1;
+  margin-bottom: 6px;
+  font-family: 'DM Sans', sans-serif;
+}
+.price-currency {
+  font-size: 18px; color: var(--muted);
+  font-family: 'DM Sans', sans-serif;
+  margin-bottom: 24px;
+}
+.btn-pay {
+  width: 100%; padding: 20px;
+  background: linear-gradient(135deg, var(--gold), #D4922E);
+  color: #0A0A0F; border: none;
+  border-radius: 14px; font-size: 18px;
+  font-weight: 700; cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: opacity 0.2s, transform 0.15s;
+}
+.btn-pay:hover { opacity: 0.92; }
+.btn-pay:active { transform: scale(0.98); }
+.guarantee {
+  font-size: 13px; color: #555;
+  font-family: 'DM Sans', sans-serif;
+  margin-top: 12px;
+}
+
+/* What's inside */
+.section { padding: 48px 24px; max-width: 680px; margin: 0 auto; }
+.section-title {
+  font-size: 13px; letter-spacing: 2.5px;
+  text-transform: uppercase; color: #444;
+  font-family: 'DM Sans', sans-serif;
+  margin-bottom: 24px;
+}
+.feature-item {
+  display: flex; gap: 16px;
+  margin-bottom: 20px; align-items: flex-start;
+}
+.feature-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  display: flex; align-items: center;
+  justify-content: center; font-size: 20px;
+  flex-shrink: 0;
+}
+.feature-text h3 {
+  font-size: 17px; margin-bottom: 4px;
+}
+.feature-text p {
+  font-size: 14px; color: var(--muted);
+  line-height: 1.6; font-family: 'DM Sans', sans-serif;
+}
+
+/* Testimonial */
+.author-section {
+  background: #0E0E18;
+  border-radius: 20px; padding: 32px;
+  margin: 0 20px 40px;
+  border-left: 3px solid var(--gold);
+}
+.author-section blockquote {
+  font-size: 16px; line-height: 1.9;
+  color: var(--body); font-style: italic;
+  margin-bottom: 16px;
+}
+.author-name {
+  color: var(--gold); font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* CTA bottom */
+.cta-bottom {
+  background: linear-gradient(135deg, #0D0D1A, #111128);
+  padding: 48px 24px; text-align: center;
+  border-top: 1px solid var(--border);
+}
+.cta-bottom h2 { font-size: 26px; margin-bottom: 12px; }
+.cta-bottom p {
+  font-size: 16px; color: var(--muted);
+  margin-bottom: 28px; line-height: 1.7;
+}
+
+/* ===== FORMATION (after login) ===== */
+#formation-page { display: none; }
+#progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold2));
+  width: 0%; z-index: 999; transition: width 0.3s;
+}
+.f-screen { display: none; }
+.f-screen.active { display: block; }
+.f-hero {
+  background: linear-gradient(160deg, #0D0D1A 0%, #111128 60%);
+  padding: 52px 24px 44px; text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+.f-badge {
+  display: inline-block;
+  background: rgba(232,168,56,0.1);
+  border: 1px solid rgba(232,168,56,0.3);
+  border-radius: 20px; padding: 5px 16px;
+  font-size: 11px; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--gold);
+  font-family: 'DM Sans', sans-serif; margin-bottom: 20px;
+}
+.f-hero h1 { font-size: clamp(32px,7vw,50px); font-weight:700; line-height:1.12; margin-bottom:16px; }
+.f-hero h1 span { color: var(--gold); }
+.f-hero p { font-size:16px; color:var(--muted); max-width:360px; margin:0 auto 32px; line-height:1.8; }
+.progress-track { background:#1A1A2A; border-radius:20px; height:6px; overflow:hidden; margin-bottom:10px; max-width:360px; margin-left:auto; margin-right:auto; }
+.progress-fill { height:100%; background:linear-gradient(90deg,var(--gold),var(--gold2)); border-radius:20px; transition:width 0.5s; }
+.progress-label { font-size:13px; color:#555; font-family:'DM Sans',sans-serif; }
+.quote-block { margin:24px 20px; background:#11111A; border-radius:16px; padding:24px 24px 24px 28px; border-left:3px solid var(--gold); }
+.quote-block p { font-size:16px; line-height:1.85; color:#B8B3AB; font-style:italic; margin-bottom:12px; }
+.quote-block .author { color:var(--gold); font-size:13px; font-family:'DM Sans',sans-serif; }
+.stats-row { display:flex; gap:10px; padding:0 20px 24px; }
+.stat-card { flex:1; background:#11111A; border-radius:12px; padding:16px; text-align:center; border:1px solid var(--border); }
+.stat-val { font-size:24px; font-weight:700; color:var(--gold); font-family:'DM Sans',sans-serif; }
+.stat-lbl { font-size:12px; color:#555; font-family:'DM Sans',sans-serif; }
+.sec-label { font-size:11px; letter-spacing:2.5px; text-transform:uppercase; color:#444; font-family:'DM Sans',sans-serif; margin-bottom:18px; padding:0 20px; }
+.mod-card { background:#10101A; border-radius:16px; padding:22px; margin:0 20px 12px; cursor:pointer; border:1px solid var(--border); position:relative; overflow:hidden; transition:border-color 0.2s; }
+.mod-card:active { transform:scale(0.98); }
+.mod-pbar { position:absolute; top:0; left:0; height:2px; transition:width 0.4s; }
+.mod-inner { display:flex; gap:14px; align-items:center; }
+.mod-icon { width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:24px; flex-shrink:0; }
+.mod-sub { font-size:11px; letter-spacing:1.5px; text-transform:uppercase; font-family:'DM Sans',sans-serif; margin-bottom:4px; }
+.mod-title { font-size:18px; color:var(--text); margin-bottom:6px; }
+.mod-meta { display:flex; gap:14px; font-size:12px; color:#555; font-family:'DM Sans',sans-serif; }
+.f-footer { background:#0A0A0F; border-top:1px solid #141420; padding:36px 24px; text-align:center; margin-top:20px; }
+.f-footer p { font-size:15px; color:#555; font-style:italic; max-width:280px; margin:0 auto 12px; line-height:1.8; }
+.logout-btn { background:none; border:1px solid #1E1E2E; color:#444; padding:8px 20px; border-radius:20px; cursor:pointer; font-size:13px; font-family:'DM Sans',sans-serif; margin-top:8px; }
+
+/* Module view */
+.mod-header { padding:32px 24px 28px; }
+.back-btn { background:rgba(0,0,0,0.25); border:none; color:#fff; padding:8px 18px; border-radius:20px; cursor:pointer; font-size:14px; margin-bottom:20px; font-family:'DM Sans',sans-serif; display:inline-block; }
+.mod-header h1 { font-size:28px; margin-bottom:8px; }
+.les-card { background:#12121A; border-radius:14px; padding:22px; margin:0 20px 12px; cursor:pointer; border:1px solid var(--border); display:flex; gap:16px; align-items:center; }
+.les-card:active { transform:scale(0.98); }
+.les-num { width:36px; height:36px; border-radius:50%; background:#1E1E2E; display:flex; align-items:center; justify-content:center; color:#444; font-size:14px; font-family:'DM Sans',sans-serif; flex-shrink:0; }
+.les-num.done { color:#fff; }
+.les-info { flex:1; }
+.les-title { font-size:16px; color:var(--text); margin-bottom:4px; }
+.les-meta { font-size:12px; color:#555; font-family:'DM Sans',sans-serif; }
+
+/* Lesson view */
+.les-topbar { background:#0E0E16; border-bottom:1px solid var(--border); padding:16px 20px; display:flex; align-items:center; gap:12px; position:sticky; top:0; z-index:50; }
+.back-icon { background:none; border:none; color:#888; cursor:pointer; font-size:22px; padding:0; line-height:1; }
+.topbar-info { flex:1; }
+.topbar-mod { font-size:11px; letter-spacing:1.5px; text-transform:uppercase; font-family:'DM Sans',sans-serif; margin-bottom:2px; }
+.topbar-title { font-size:15px; font-weight:600; }
+.les-nav { display:flex; gap:6px; padding:12px 16px; overflow-x:auto; background:#0E0E16; border-bottom:1px solid var(--border); scrollbar-width:none; }
+.les-nav::-webkit-scrollbar { display:none; }
+.nav-pill { padding:6px 14px; border-radius:16px; border:none; cursor:pointer; white-space:nowrap; font-size:12px; font-family:'DM Sans',sans-serif; transition:all 0.2s; }
+.les-body { max-width:700px; margin:0 auto; padding:32px 20px 80px; }
+.block-intro { font-size:18px; line-height:1.95; color:#C8C3BB; font-style:italic; margin-bottom:32px; padding-left:20px; }
+.block-h2 { font-size:17px; color:var(--gold); font-family:'DM Sans',sans-serif; margin-top:36px; margin-bottom:14px; font-weight:700; }
+.block-p { font-size:17px; line-height:1.95; color:#D0CBC3; margin-bottom:22px; }
+.block-cle { border-radius:14px; padding:24px 28px; margin:36px 0; }
+.block-cle-lbl { font-size:10px; letter-spacing:2.5px; text-transform:uppercase; font-family:'DM Sans',sans-serif; margin-bottom:12px; }
+.block-cle p { font-size:19px; font-style:italic; color:var(--text); line-height:1.75; }
+.temo-block { background:#13131C; border-radius:16px; padding:28px; margin:40px 0; border:1px solid #222; }
+.temo-lbl { font-size:10px; letter-spacing:2.5px; text-transform:uppercase; color:#888; font-family:'DM Sans',sans-serif; margin-bottom:16px; }
+.temo-block blockquote { font-size:16px; line-height:1.9; color:#B8B3AB; font-style:italic; margin:0 0 16px; }
+.temo-author { color:var(--gold); font-size:14px; font-family:'DM Sans',sans-serif; }
+.motiv-block { background:linear-gradient(135deg,#1a1a2e,#16213e); border-radius:16px; padding:28px; margin:0 0 40px; text-align:center; }
+.motiv-block p { font-size:17px; line-height:1.8; color:#D5D0C8; font-style:italic; }
+.ex-block { background:#0E0E16; border-radius:16px; padding:28px; border:1px solid var(--border); }
+.ex-block-title { font-size:16px; color:var(--text); font-family:'DM Sans',sans-serif; margin-bottom:24px; }
+.ex-title { font-size:15px; color:var(--gold); font-family:'DM Sans',sans-serif; font-weight:700; margin-bottom:10px; }
+.ex-desc { font-size:15px; color:#999; line-height:1.7; margin-bottom:16px; }
+.q-label { font-size:13px; color:#777; font-family:'DM Sans',sans-serif; margin-bottom:6px; }
+.q-ta { width:100%; min-height:90px; background:#16161E; border:1px solid #2A2A3A; border-radius:10px; color:#D0CBC3; padding:14px 16px; font-size:15px; font-family:'Lora',serif; resize:vertical; line-height:1.7; outline:none; transition:border-color 0.2s; margin-bottom:12px; }
+.q-ta:focus { border-color:var(--gold); }
+.btn-done { width:100%; padding:18px; border:none; border-radius:12px; font-size:16px; font-weight:700; cursor:pointer; font-family:'DM Sans',sans-serif; margin-top:28px; }
+.btn-next { width:100%; padding:16px; background:#1A1A2E; color:var(--text); border:1px solid #2A2A3A; border-radius:12px; font-size:15px; cursor:pointer; font-family:'DM Sans',sans-serif; margin-top:12px; }
+.done-badge { width:100%; padding:16px; background:#1A3A1A; color:#4CAF50; border-radius:12px; font-size:15px; text-align:center; font-family:'DM Sans',sans-serif; margin-top:28px; }
+
+@keyframes fadeIn { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+.login-box { animation: fadeIn 0.5s ease; }
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN PAGE ============ -->
+<div id="login-page">
+  <div class="login-box">
+    <div class="login-icon">🕊️</div>
+    <div class="login-badge">Formation privée</div>
+    <h1>Liberté <span>Totale</span></h1>
+    <p>Entre ton mot de passe d'accès reçu par email après ton paiement.</p>
+    <div class="login-error" id="login-error">❌ Mot de passe incorrect. Vérifie ton email.</div>
+    <div class="input-wrap">
+      <input type="password" id="password-input" placeholder="Ton mot de passe d'accès" onkeydown="if(event.key==='Enter')doLogin()"/>
+    </div>
+    <button class="btn-login" onclick="doLogin()">🔓 Accéder à la formation</button>
+    <div class="login-divider">— Pas encore client ? —</div>
+    <a href="#" class="btn-buy" onclick="showSalePage()">💳 Acheter la formation</a>
+    <div class="login-footer">Formation Liberté Totale · Farod Douté</div>
+  </div>
+</div>
+
+<!-- ============ SALE PAGE ============ -->
+<div id="sale-page">
+  <div class="sale-hero">
+    <div class="login-badge">Formation complète</div>
+    <h1>Liberté<br><span>Totale</span></h1>
+    <p class="subtitle">Se libérer définitivement de la pornographie et de la masturbation compulsive. Par quelqu'un qui l'a vécu.</p>
+    <div class="price-card">
+      <div class="price-amount" id="price-display">15 000</div>
+      <div class="price-currency">FCFA — Accès à vie</div>
+      <button class="btn-pay" onclick="initPayment()">💳 Payer maintenant</button>
+      <div class="guarantee">🔒 Paiement sécurisé · Accès immédiat par email</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Ce que tu reçois</div>
+    <div class="feature-item">
+      <div class="feature-icon" style="background:rgba(192,57,43,0.15)">🔍</div>
+      <div class="feature-text">
+        <h3>Module 1 — Comprendre le piège</h3>
+        <p>La science de l'addiction, le cycle complet, les dégâts cachés. 3 leçons approfondies.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon" style="background:rgba(26,82,118,0.2)">🌊</div>
+      <div class="feature-text">
+        <h3>Module 2 — Traverser les vagues</h3>
+        <p>La technique STOP, identifier tes déclencheurs, construire des barrières intelligentes.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon" style="background:rgba(30,132,73,0.15)">🏗️</div>
+      <div class="feature-text">
+        <h3>Module 3 — Reconstruire son identité</h3>
+        <p>Définir qui tu veux devenir, remplir le vide avec du vivant, retrouver ta confiance.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon" style="background:rgba(183,149,11,0.15)">🕊️</div>
+      <div class="feature-text">
+        <h3>Module 4 — Liberté et Mission</h3>
+        <p>Gérer les rechutes, vivre libre chaque jour, transformer ton vécu en mission.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon" style="background:rgba(232,168,56,0.1)">✍️</div>
+      <div class="feature-text">
+        <h3>Exercices pratiques interactifs</h3>
+        <p>Chaque leçon contient des exercices de journaling et de réflexion à compléter directement.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon" style="background:rgba(232,168,56,0.1)">🎙️</div>
+      <div class="feature-text">
+        <h3>Témoignages personnels de Farod</h3>
+        <p>Après chaque leçon, Farod partage son expérience réelle. Pas de théorie — du vécu.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="author-section">
+    <blockquote>"J'ai été prisonnier pendant des années. Cette formation est le chemin exact que j'aurais aimé avoir. Pas de jugement. Pas de théorie vide. Juste la vérité sur ce qui fonctionne — parce que je l'ai vécu."</blockquote>
+    <div class="author-name">— Farod Douté, fondateur</div>
+  </div>
+
+  <div class="cta-bottom">
+    <h2>Prêt à te libérer ?</h2>
+    <p>Accès immédiat après paiement.<br>Le mot de passe t'est envoyé par email.</p>
+    <div style="max-width:360px;margin:0 auto">
+      <button class="btn-pay" onclick="initPayment()">💳 Commencer maintenant — 15 000 FCFA</button>
+      <div class="guarantee" style="margin-top:12px">🔒 Accès à vie · Email immédiat</div>
+    </div>
+    <div style="margin-top:24px">
+      <a href="#" onclick="showLoginPage()" style="color:#444;font-size:14px;font-family:'DM Sans',sans-serif;">J'ai déjà un accès →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ FORMATION PAGE ============ -->
+<div id="formation-page">
+  <div id="progress-bar"></div>
+
+  <!-- HOME screen -->
+  <div class="f-screen active" id="f-home">
+    <div class="f-hero">
+      <div class="f-badge">Formation complète · Farod Douté</div>
+      <h1>Liberté <span>Totale</span></h1>
+      <p>Se libérer de la pornographie et de la masturbation compulsive — définitivement.</p>
+      <div class="progress-track">
+        <div class="progress-fill" id="home-pfill" style="width:0%"></div>
+      </div>
+      <div class="progress-label" id="home-plabel">0 / 10 leçons · 0%</div>
+    </div>
+    <div class="quote-block">
+      <p>"J'ai été prisonnier pendant des années. Cette formation est le chemin exact que j'aurais aimé avoir. Pas de jugement. Pas de théorie vide. Juste la vérité sur ce qui fonctionne — parce que je l'ai vécu."</p>
+      <div class="author">— Farod Douté, fondateur</div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-val">10</div><div class="stat-lbl">leçons</div></div>
+      <div class="stat-card"><div class="stat-val">4</div><div class="stat-lbl">modules</div></div>
+      <div class="stat-card"><div class="stat-val">6h+</div><div class="stat-lbl">contenu</div></div>
+    </div>
+    <div class="sec-label">Les modules</div>
+    <div id="modules-list"></div>
+    <div class="f-footer">
+      <p>La liberté n'est pas l'absence de tentation.<br>C'est la présence d'un choix.</p>
+      <button class="logout-btn" onclick="doLogout()">Se déconnecter</button>
+    </div>
+  </div>
+
+  <!-- MODULE screen -->
+  <div class="f-screen" id="f-module">
+    <div id="mod-header"></div>
+    <div id="les-list" style="padding:20px 0 48px"></div>
+  </div>
+
+  <!-- LESSON screen -->
+  <div class="f-screen" id="f-lesson">
+    <div class="les-topbar" id="les-topbar"></div>
+    <div class="les-nav" id="les-nav"></div>
+    <div class="les-body" id="les-body"></div>
+  </div>
+</div>
+
+<script>
+// ============ CONFIG — MODIFIE CES VALEURS ============
+const ACCESS_PASSWORD = "LIBERTE2024";  // ← Ton mot de passe unique
+const MAKETOU_PUBLIC_KEY = "pk_VOTRE_CLE_MAKETOU"; // ← Ta clé MakeTou
+const PRICE_FCFA = 15000;               // ← Ton prix en FCFA
+const PRODUCT_NAME = "Formation Liberté Totale";
+// =====================================================
+
+// Auth
+function doLogin() {
+  const val = document.getElementById('password-input').value.trim().toUpperCase();
+  const err = document.getElementById('login-error');
+  if(val === ACCESS_PASSWORD.toUpperCase()) {
+    err.style.display='none';
+    sessionStorage.setItem('lt_auth','1');
+    showFormation();
+  } else {
+    err.style.display='block';
+    document.getElementById('password-input').value='';
+    document.getElementById('password-input').focus();
+  }
+}
+
+function doLogout() {
+  sessionStorage.removeItem('lt_auth');
+  document.getElementById('formation-page').style.display='none';
+  document.getElementById('login-page').style.display='flex';
+}
+
+function showSalePage() {
+  document.getElementById('login-page').style.display='none';
+  document.getElementById('sale-page').style.display='block';
+}
+
+function showLoginPage() {
+  document.getElementById('sale-page').style.display='none';
+  document.getElementById('login-page').style.display='flex';
+}
+
+function showFormation() {
+  document.getElementById('login-page').style.display='none';
+  document.getElementById('sale-page').style.display='none';
+  document.getElementById('formation-page').style.display='block';
+  renderHome();
+}
+
+// MakeTou Payment
+function initPayment() {
+  // Demander l'email du client
+  const email = prompt("Entre ton adresse email pour recevoir ton accès :");
+  if(!email || !email.includes('@')) { alert("Email invalide. Réessaie."); return; }
+  const name = prompt("Entre ton prénom :") || "Client";
+
+  // Appel API MakeTou
+  fetch('/.netlify/functions/create-payment', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ email, name, amount: PRICE_FCFA, product: PRODUCT_NAME })
+  })
+  .then(r=>r.json())
+  .then(data => {
+    if(data.payment_url) {
+      window.location.href = data.payment_url;
+    } else {
+      alert("Erreur de paiement. Contacte-nous sur WhatsApp.");
+      console.error(data);
+    }
+  })
+  .catch(()=> alert("Erreur réseau. Vérifie ta connexion."));
+}
+
+// Check session
+window.onload = () => {
+  if(sessionStorage.getItem('lt_auth')==='1') showFormation();
+};
+
+// ============ FORMATION DATA ============
+const GOLD='#E8A838';
+const mods = [
+  { id:1,icon:'🔍',title:'Comprendre le piège',sub:'Module 1',color:'#C0392B',dur:'1h30',
+    lessons:[
+      { t:'Comment le cerveau devient accro',
+        c:[{b:'intro',v:"Avant de pouvoir te libérer, tu dois comprendre ce à quoi tu fais vraiment face. Pendant des années, on t'a peut-être dit que c'était une question de morale, de volonté, de faiblesse. La vérité est beaucoup plus scientifique — et beaucoup plus libératrice."},
+           {b:'h2',v:'Le cerveau et la dopamine'},
+           {b:'p',v:"Ton cerveau possède un système de récompense dont le rôle est de te pousser à accomplir des choses essentielles à ta survie. Pour t'y encourager, il libère une molécule appelée dopamine — l'hormone du plaisir. Quand tu regardes de la pornographie, le cerveau reçoit un signal sexuel ultra-intensifié. La dose de dopamine libérée est massive. Bien plus élevée que pour n'importe quelle activité naturelle."},
+           {b:'h2',v:'La tolérance : quand le plaisir diminue'},
+           {b:'p',v:"Quand le cerveau est inondé de dopamine de manière répétée, il s'adapte. Il réduit le nombre de récepteurs à dopamine. Résultat : tu as besoin de plus de stimulation pour ressentir la même chose. C'est la tolérance. En dehors de la pornographie, la vie normale semble terne, fade, sans intérêt."},
+           {b:'h2',v:'La neuroplasticité : la bonne nouvelle'},
+           {b:'p',v:"Le cerveau n'est pas figé. Il change constamment. Cette capacité s'appelle la neuroplasticité. Ce que l'habitude a construit, l'habitude peut le déconstruire. Chaque jour sans pornographie est un jour de reconstruction neurologique."},
+           {b:'cle',v:"Tu n'es pas faible. Tu n'es pas brisé. Tu es un homme dont le cerveau a été piraté. Et comme tout piratage, il peut être corrigé."}],
+        temo:{t:"Je me souviens du jour où j'ai compris que mon problème n'était pas moral — il était neurologique. J'avais honte depuis des années. Quand j'ai compris le mécanisme de la dopamine, j'ai arrêté de me haïr et j'ai commencé à me soigner.",a:"Farod Douté"},
+        motiv:"Aujourd'hui, tu as fait quelque chose que beaucoup n'osent pas : tu as regardé le problème en face. La compréhension est le début de la libération.",
+        ex:[{t:"📝 Exercice 1 — Ton histoire",d:"Réponds honnêtement. Pas de jugement. Juste la vérité.",q:["À quel âge as-tu été exposé pour la première fois ?","Comment tes habitudes ont-elles évolué avec le temps ?","As-tu remarqué une désensibilisation ?","Les plaisirs simples te semblent-ils fades ?"]},
+            {t:"🧠 Exercice 2 — La lettre à ton cerveau",d:"Écris une lettre courte à ton propre cerveau. Remercie-le d'avoir essayé de te protéger, mais explique-lui que tu as une meilleure voie.",q:[]}] },
+      { t:'Le cycle de l\'addiction',
+        c:[{b:'intro',v:"L'addiction suit un cycle précis, prévisible. Comprendre ce cycle en détail est ta première arme pour le briser."},
+           {b:'h2',v:'Les 5 étapes du cycle'},
+           {b:'p',v:"ÉTAPE 1 — LE DÉCLENCHEUR. Tout commence par une tension intérieure : stress, solitude, ennui, frustration. Le déclencheur n'est pas le problème — c'est la tension qu'il crée."},
+           {b:'p',v:"ÉTAPE 2 — L'ENVIE. Le cerveau propose sa solution habituelle. À ce stade, tu n'as pas encore agi. Tu es encore libre."},
+           {b:'p',v:"ÉTAPE 3 — LA CONSOMMATION. Si l'envie n'est pas interceptée, elle mène à l'acte. Le cerveau rationnel s'est mis en veille."},
+           {b:'p',v:"ÉTAPE 4 — LA HONTE. Après l'acte vient la chute émotionnelle. La honte génère exactement la tension qui déclenche la prochaine envie. La honte alimente le cycle."},
+           {b:'p',v:"ÉTAPE 5 — LE RETOUR AU DÉBUT. La tension créée par la honte devient le prochain déclencheur. Et le cycle recommence."},
+           {b:'cle',v:"Entre le stimulus et la réaction, il y a un espace. Dans cet espace se trouve ton pouvoir de choisir."}],
+        temo:{t:"Pendant longtemps, je pensais que mes rechutes arrivaient sans prévenir. Quand j'ai observé le cycle, j'ai réalisé qu'il y avait toujours un déclencheur. Le plus souvent, c'était la solitude.",a:"Farod Douté"},
+        motiv:"Tu viens de cartographier ton ennemi. Un ennemi que tu comprends est un ennemi à moitié vaincu.",
+        ex:[{t:"📝 Exercice — Cartographie de ton cycle",d:"Écris les 5 étapes de TON cycle personnel. Sois précis.",q:["Tes 3 déclencheurs les plus fréquents ?","À quel moment les envies sont-elles les plus fortes ?","Que ressens-tu juste AVANT de céder ?","Que se passe-t-il dans ta tête juste APRÈS ?"]}] },
+      { t:'Les dégâts cachés',
+        c:[{b:'intro',v:"Pas pour te faire culpabiliser davantage — mais pour que tu comprennes exactement ce que tu récupères en te libérant."},
+           {b:'h2',v:'Les effets sur le corps'},
+           {b:'p',v:"La dysfonction érectile induite par la pornographie touche de plus en plus d'hommes jeunes en bonne santé. Le cerveau conditionné à l'écran ne répond plus normalement à une vraie personne. Ce n'est pas un problème physique — c'est un problème de câblage neurologique."},
+           {b:'h2',v:'Les effets sur la confiance'},
+           {b:'p',v:"Chaque fois que tu cèdes alors que tu avais décidé de ne pas le faire, tu envoies un message à ton subconscient : 'Je ne suis pas capable de tenir mes promesses.' Répété des centaines de fois, ce message détruit la confiance en soi de l'intérieur."},
+           {b:'h2',v:'La perte de temps et d\'énergie'},
+           {b:'p',v:"Combien d'heures as-tu consacré à cette addiction sur les dernières années ? Cette énergie aurait pu aller vers tes projets, ta famille, ta carrière. Beaucoup d'hommes libérés décrivent une énergie nouvelle — comme si une fuite avait été bouchée."},
+           {b:'cle',v:"Chaque chose que l'addiction t'a prise peut être récupérée. La confiance. L'énergie. La clarté mentale. La capacité à aimer. Tout cela t'attend."}],
+        temo:{t:"Je ne réalisais pas à quel point l'addiction avait pris de place jusqu'au jour où j'ai fait le calcul. Des années de ma vie. Des projets jamais lancés. Quand je me suis libéré, c'est comme si le volume de la vie avait été remonté.",a:"Farod Douté"},
+        motiv:"Tu commences à voir l'ampleur de ce que tu vas récupérer. Et tu mérites de tout récupérer.",
+        ex:[{t:"💰 Exercice — Le bilan",d:"Fais un inventaire honnête de ce que l'addiction t'a coûté.",q:["Combien d'heures par semaine × 52 × nombre d'années ?","Quels projets n'as-tu pas poursuivis ?","Comment ton rapport aux relations a-t-il été affecté ?","Quel projet vas-tu commencer cette semaine ?"]}] }
+    ]
+  },
+  { id:2,icon:'🌊',title:'Traverser les vagues',sub:'Module 2',color:'#1A5276',dur:'1h45',
+    lessons:[
+      { t:'La technique STOP',
+        c:[{b:'intro',v:"Une envie n'est pas un ordre. C'est une vague. Elle monte, atteint un pic, puis redescend naturellement si tu ne l'alimentes pas. La technique STOP est ton outil d'intervention immédiate."},
+           {b:'h2',v:'Comprendre la vague'},
+           {b:'p',v:"Une envie intense dure rarement plus de 15 à 20 minutes si tu ne l'alimentes pas. Le problème est que la plupart des gens alimentent la vague sans s'en rendre compte : en laissant les pensées tourner, en restant dans l'environnement déclencheur."},
+           {b:'h2',v:'La technique STOP'},
+           {b:'p',v:"S — STOP. Arrête physiquement ce que tu fais. Pose le téléphone. Lève-toi."},
+           {b:'p',v:"T — TAKE A BREATH. Respire : inspire 4 sec, retiens 4 sec, expire 6 sec. Répète 4 fois. La respiration active le frein naturel du cerveau."},
+           {b:'p',v:"O — OBSERVE. Qu'est-ce que tu ressens réellement sous l'envie ? Stress ? Solitude ? Fatigue ? Nommer l'émotion réelle réduit sa puissance."},
+           {b:'p',v:"P — PROCEED WITH INTENTION. Agis délibérément. Choisis une action de ton plan d'urgence. Appelle quelqu'un. Sors. Fais du sport."},
+           {b:'cle',v:"Chaque envie que tu traverses sans y céder est une rep de musculation pour ton cerveau. Tu deviens plus fort à chaque vague traversée."}],
+        temo:{t:"La première fois que j'ai appliqué STOP, j'ai réalisé que je me sentais seul — pas vraiment excité. J'ai appelé un ami. On a parlé 20 minutes. L'envie s'était évaporée. J'avais été trompé pendant des années.",a:"Farod Douté"},
+        motiv:"Une envie a une durée limitée. Et tu as maintenant un outil pour la traverser. La prochaine vague, tu seras prêt.",
+        ex:[{t:"📋 Exercice — Ton plan d'urgence",d:"Écris 7 actions concrètes que tu peux faire dans les 2 minutes qui suivent une envie forte.",q:["Action 1 : physique (pompes, marche, douche froide...)","Action 2 : relationnel (appeler qui ?)","Action 3 : changer d'environnement (aller où ?)","Action 4 : créatif ou intellectuel","Action 5 : spirituel ou de sens","Action 6 : liée à un objectif important","Action 7 : ton joker personnel"]}] },
+      { t:'Identifier tes déclencheurs',
+        c:[{b:'intro',v:"Les hommes qui réussissent durablement apprennent à désamorcer les déclencheurs avant que l'envie n'arrive. C'est la différence entre défendre une forteresse assiégée et sécuriser les approches avant l'assaut."},
+           {b:'h2',v:'Les catégories'},
+           {b:'p',v:"ÉMOTIONNELS : La solitude est le plus courant. Le stress, l'anxiété, la tristesse, la colère refoulée. Ces émotions difficiles que l'on n'a pas appris à traverser."},
+           {b:'p',v:"SITUATIONNELS : Seul le soir. Dans ton lit avant de dormir. Après une dispute. Ton cerveau a créé une association entre ces contextes et le comportement addictif."},
+           {b:'p',v:"NUMÉRIQUES : Une image sur les réseaux sociaux. Un film suggestif. Les algorithmes sont conçus pour capter ton attention."},
+           {b:'p',v:"LA FATIGUE : Quand tu es épuisé, ton cortex préfrontal fonctionne à capacité réduite. Tes défenses s'affaiblissent. Prendre soin de ton sommeil n'est pas un luxe — c'est une stratégie."},
+           {b:'cle',v:"Un déclencheur identifié est un déclencheur que tu peux anticiper. Et anticiper, c'est choisir."}],
+        temo:{t:"Mon déclencheur principal, c'était le dimanche soir. Une légère anxiété, une solitude diffuse. Une fois que j'ai compris, j'ai planifié mes dimanches soirs à l'avance. Ce simple changement a tout changé.",a:"Farod Douté"},
+        motiv:"Tu es en train de devenir un expert de toi-même. Cette connaissance de tes mécanismes est l'une des choses les plus précieuses que tu puisses acquérir.",
+        ex:[{t:"🗺️ Exercice — Cartographie",d:"Remplis ces 4 catégories avec le maximum de précision.",q:["Mes déclencheurs ÉMOTIONNELS :","Mes déclencheurs SITUATIONNELS :","Mes déclencheurs NUMÉRIQUES :","Mes déclencheurs PHYSIQUES (fatigue, faim...) :"]}] },
+      { t:'Construire des barrières intelligentes',
+        c:[{b:'intro',v:"La volonté est une ressource limitée. Ce qu'il te faut, ce sont des barrières intelligentes — des systèmes qui rendent la rechute plus difficile et la victoire plus facile."},
+           {b:'h2',v:'Les barrières numériques'},
+           {b:'p',v:"Installe un filtre de contenu sur tous tes appareils (Covenant Eyes, Cold Turkey). Ce n'est pas de la faiblesse — c'est de l'intelligence. Un alcoolique qui vide ses armoires n'est pas faible. Il est sage."},
+           {b:'h2',v:'Les barrières environnementales'},
+           {b:'p',v:"Ne pas avoir son téléphone dans la chambre la nuit élimine le risque de consommation nocturne — l'un des moments les plus à risque."},
+           {b:'h2',v:'La barrière de la responsabilité'},
+           {b:'p',v:"Un partenaire de responsabilité — une personne à qui tu rends compte régulièrement. La honte prospère dans le secret. Quand tu sais que tu vas parler à quelqu'un cette semaine, chaque choix a un poids différent."},
+           {b:'cle',v:"Construis un environnement où la victoire est le chemin de moindre résistance."}],
+        temo:{t:"Le jour où j'ai accepté d'installer des filtres, mes résultats ont radicalement changé. Ce n'est pas de la faiblesse — c'est reconnaître que le cerveau en crise ne prend pas de bonnes décisions.",a:"Farod Douté"},
+        motiv:"Tu construis un système, pas juste une intention. Les intentions échouent sous pression. Les systèmes tiennent.",
+        ex:[{t:"🔧 Exercice — Audit de ton environnement",d:"Identifie ce qui doit changer.",q:["Quels appareils utilises-tu pour accéder à la pornographie ?","Quel filtre vas-tu installer cette semaine ?","Ton téléphone est-il dans ta chambre la nuit ?","Qui peut être ton partenaire de responsabilité ?"]}] }
+    ]
+  },
+  { id:3,icon:'🏗️',title:'Reconstruire son identité',sub:'Module 3',color:'#1E8449',dur:'2h',
+    lessons:[
+      { t:'Qui veux-tu devenir ?',
+        c:[{b:'intro',v:"La vraie transformation ne vient pas de fuir quelque chose, mais d'avancer vers quelqu'un — vers une version de toi-même que tu veux incarner."},
+           {b:'h2',v:"L'identité comme outil"},
+           {b:'p',v:"Il y a une différence fondamentale entre 'J'essaie d'arrêter' et 'Je suis un homme libre qui investit son énergie dans ce qui compte.' La première phrase te définit par ce que tu fuis. La deuxième te définit par qui tu es."},
+           {b:'p',v:"Quand tu dis 'Je suis quelqu'un qui ne regarde pas de pornographie', tu défends qui tu es. Et défendre son identité est une motivation autrement plus puissante que 'tenir encore un jour de plus'."},
+           {b:'h2',v:"L'homme que tu veux être"},
+           {b:'p',v:"Qui est l'homme que tu veux être dans 5 ans ? Comment il gère ses émotions. Comment il se présente dans son travail. Ses valeurs. Ses relations. Sa spiritualité. Sa discipline. Cette vision n'est pas un fantasme — c'est une destination."},
+           {b:'cle',v:"Tu ne te bats pas contre une addiction. Tu construis un homme. Chaque brique compte."}],
+        temo:{t:"Le tournant pour moi, c'est quand j'ai vu clairement qui je voulais devenir. Chaque fois qu'une envie arrivait, je me demandais : 'Est-ce que cet homme céderait ?' La réponse était non. Et progressivement, je suis devenu cet homme.",a:"Farod Douté"},
+        motiv:"L'homme que tu veux être existe déjà en toi. Il attend que tu prennes les décisions qui lui correspondent.",
+        ex:[{t:"✍️ Exercice 1 — La lettre à ton futur toi",d:"Écris une lettre à toi-même dans 2 ans. Décris ta vie comme si tu l'avais déjà.",q:[]},
+            {t:"🧭 Exercice 2 — Tes valeurs",d:"Liste 5 valeurs fondamentales. Pour chacune, comment ta liberté l'honorera.",q:["Valeur 1 :","Valeur 2 :","Valeur 3 :","Valeur 4 :","Valeur 5 :"]}] },
+      { t:'Remplir le vide avec du vivant',
+        c:[{b:'intro',v:"Si tu supprimes l'addiction sans remplir cet espace, tu ressentiras un vide douloureux qui t'attirera vers la rechute. La nature a horreur du vide. Tu dois remplir cet espace avec intention."},
+           {b:'h2',v:"Les besoins réels"},
+           {b:'p',v:"L'addiction répondait au besoin d'échappatoire face au stress, au besoin de connexion face à la solitude, au besoin de stimulation face à l'ennui. Ces besoins sont légitimes. Ils doivent être satisfaits autrement."},
+           {b:'h2',v:"Dopamine saine"},
+           {b:'p',v:"Le sport libère dopamine, sérotonine et endorphines. Des études montrent que l'exercice régulier réduit significativement les envies addictives. C'est pourquoi la majorité des hommes qui se libèrent durablement intègrent le sport dans leur routine."},
+           {b:'p',v:"La création — musicale, artistique, entrepreneuriale — laisse un sentiment durable d'accomplissement. Si tu as un projet différé depuis longtemps, maintenant est le moment de le commencer."},
+           {b:'cle',v:"Ne supprime pas seulement. Remplace. Et remplace avec du vivant."}],
+        temo:{t:"Quand j'ai arrêté, j'ai eu peur du vide. J'ai repris la guitare abandonnée dix ans plus tôt. La dopamine que je tirais d'un morceau bien joué était incomparablement plus satisfaisante. Et durable.",a:"Farod Douté"},
+        motiv:"Tu n'es pas en train de te priver. Tu es en train de te choisir.",
+        ex:[{t:"🌱 Exercice — Ton écosystème de vie",d:"Identifie ce qui va remplir l'espace laissé par l'addiction.",q:["Quelle activité physique ? Quand ? Quelle fréquence ?","Quelle activité créative ou intellectuelle ?","Avec qui vas-tu investir du temps cette semaine ?","Quel projet vas-tu commencer ce mois-ci ?"]}] }
+    ]
+  },
+  { id:4,icon:'🕊️',title:'Liberté et Mission',sub:'Module 4',color:'#B7950B',dur:'1h',
+    lessons:[
+      { t:'Gérer les rechutes sans s\'effondrer',
+        c:[{b:'intro',v:"La différence entre ceux qui se libèrent durablement et ceux qui restent piégés n'est pas l'absence de rechutes — c'est ce qu'ils font dans les minutes qui suivent."},
+           {b:'h2',v:"La règle d'or : jamais deux fois"},
+           {b:'p',v:"Une rechute ne justifie jamais une deuxième. C'est la règle la plus importante de cette formation. Le danger vient de la spirale : la honte, le découragement, 'tout est foutu', et les rechutes qui s'enchaînent."},
+           {b:'p',v:"Si tu rechutes, dans les 5 minutes qui suivent : ouvre ce module, respire, rappelle-toi que cette rechute n'efface pas les jours précédents. Elle te donne une information sur où tu as encore besoin de renforcement."},
+           {b:'h2',v:"L'analyse froide"},
+           {b:'p',v:"Après t'être relevé : analyse sans jugement. Quel était le déclencheur ? Avais-tu dormi suffisamment ? Étais-tu seul ? Où ton plan a-t-il failli ? Chaque rechute devient une donnée précieuse."},
+           {b:'cle',v:"Tu es jugé non pas sur tes chutes, mais sur la vitesse avec laquelle tu te relèves. Relève-toi. Toujours."}],
+        temo:{t:"J'ai rechuté trois fois. La première fois, deux semaines de spirale de honte. La deuxième fois, j'ai appliqué 'jamais deux fois' et j'ai repris le lendemain. La troisième fois, le jour même. La résilience s'apprend.",a:"Farod Douté"},
+        motiv:"Si tu lis ceci après une rechute : tu n'es pas un échec. Tu es quelqu'un qui se bat. Continuer après une chute est l'acte le plus courageux qui soit.",
+        ex:[{t:"📋 Exercice — Protocole post-rechute",d:"Écris ton protocole personnel en cas de rechute. Ce que tu vas faire dans les 10 minutes qui suivent.",q:["Étape 1 — immédiatement :","Étape 2 — dans les 10 min :","Étape 3 — dans l'heure :","Étape 4 — dans la journée :","Étape 5 — analyse : quel déclencheur ?"]}] },
+      { t:'Ta liberté comme mission',
+        c:[{b:'intro',v:"Ton parcours a une valeur immense. Pas seulement pour toi. Pour tous ceux qui sont encore là où tu étais."},
+           {b:'h2',v:"Le don de ta blessure"},
+           {b:'p',v:"Il y a des millions d'hommes piégés dans cette addiction — des adolescents qui ne savent pas ce qui leur arrive, des hommes mariés qui ont honte de leur secret. La plupart n'ont personne à qui en parler. Ton histoire peut être la lumière de quelqu'un."},
+           {b:'h2',v:"Vivre libre chaque jour"},
+           {b:'p',v:"La liberté n'est pas une destination qu'on atteint une fois pour toutes. C'est une pratique quotidienne. Elle se construit dans les petites décisions : tenir ses promesses envers soi-même, nourrir son esprit. Avec le temps, ces décisions ne demandent plus d'effort — elles deviennent qui tu es."},
+           {b:'cle',v:"Ton histoire n'est pas terminée. Elle commence. Et elle peut changer des vies — à commencer par la tienne."}],
+        temo:{t:"Le jour où j'ai créé cette formation, j'avais compris que ma libération prenait une dimension plus grande quand elle servait à libérer les autres. Ma mission est devenue ma plus grande protection.",a:"Farod Douté"},
+        motiv:"Tu es arrivé à la fin. Mais c'est un début. Le début d'une vie que tu choisis pleinement. Le monde a besoin d'hommes libres.",
+        ex:[{t:"🌍 Exercice 1 — Ta déclaration de liberté",d:"Commence par : 'Je suis [ton prénom], et je choisis la liberté parce que...' Signe-la. Date-la.",q:[]},
+            {t:"🤲 Exercice 2 — Ta première action de transmission",d:"Qui dans ton entourage pourrait bénéficier de ce parcours ?",q:["La personne que je veux aider :","Comment je vais lui en parler :"]}] }
+    ]
+  }
+];
+
+// State
+let curMod=null, curLes=0, done={};
+function totalLes(){ return mods.reduce((a,m)=>a+m.lessons.length,0); }
+function doneCount(){ return Object.keys(done).length; }
+function pct(){ return Math.round(doneCount()/totalLes()*100); }
+function isDone(mid,li){ return !!done[`${mid}-${li}`]; }
+function markDone(mid,li){ done[`${mid}-${li}`]=true; updProgress(); }
+
+function updProgress(){
+  const p=pct();
+  document.getElementById('progress-bar').style.width=p+'%';
+  const f=document.getElementById('home-pfill'); if(f) f.style.width=p+'%';
+  const l=document.getElementById('home-plabel'); if(l) l.textContent=`${doneCount()} / ${totalLes()} leçons · ${p}% complété`;
+}
+
+function showFScreen(id){
+  document.querySelectorAll('.f-screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function renderHome(){
+  const list=document.getElementById('modules-list'); list.innerHTML='';
+  mods.forEach(m=>{
+    const d=m.lessons.filter((_,i)=>isDone(m.id,i)).length;
+    const p=Math.round(d/m.lessons.length*100);
+    const el=document.createElement('div'); el.className='mod-card';
+    if(p===100) el.style.borderColor=m.color+'55';
+    el.innerHTML=`
+      <div class="mod-pbar" style="width:${p}%;background:${m.color}"></div>
+      <div class="mod-inner">
+        <div class="mod-icon" style="background:${m.color}1A">${m.icon}</div>
+        <div style="flex:1">
+          <div class="mod-sub" style="color:${m.color}">${m.sub}</div>
+          <div class="mod-title">${m.title}</div>
+          <div class="mod-meta">
+            <span>⏱ ${m.dur}</span><span>📖 ${m.lessons.length} leçons</span>
+            <span style="color:${p===100?'#2ECC71':'#555'}">${p===100?'✅ Terminé':`${d}/${m.lessons.length}`}</span>
+          </div>
+        </div>
+        <div style="color:#2A2A3A;font-size:20px">›</div>
+      </div>`;
+    el.onclick=()=>{ curMod=m.id; renderModule(); showFScreen('f-module'); };
+    list.appendChild(el);
+  });
+  updProgress();
+}
+
+function renderModule(){
+  const m=mods.find(x=>x.id===curMod);
+  document.getElementById('mod-header').innerHTML=`
+    <div class="mod-header" style="background:${m.color}">
+      <button class="back-btn" onclick="showFScreen('f-home');renderHome()">← Accueil</button>
+      <div style="font-size:40px;margin-bottom:12px">${m.icon}</div>
+      <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.65);font-family:'DM Sans',sans-serif;margin-bottom:6px">${m.sub}</div>
+      <h1>${m.title}</h1>
+      <div style="color:rgba(255,255,255,0.65);font-family:'DM Sans',sans-serif;font-size:14px">⏱ ${m.dur} · ${m.lessons.length} leçons</div>
+    </div>`;
+  const list=document.getElementById('les-list'); list.innerHTML='';
+  m.lessons.forEach((les,i)=>{
+    const d=isDone(m.id,i);
+    const el=document.createElement('div'); el.className='les-card';
+    if(d) el.style.borderColor=m.color+'44';
+    el.innerHTML=`
+      <div class="les-num ${d?'done':''}" style="${d?'background:'+m.color:''}">${d?'✓':i+1}</div>
+      <div class="les-info">
+        <div class="les-title">${les.t}</div>
+        <div class="les-meta">${les.ex.length} exercice${les.ex.length>1?'s':''} · Témoignage inclus</div>
+      </div>
+      <div style="color:#333;font-size:18px">›</div>`;
+    el.onclick=()=>{ curLes=i; renderLesson(); showFScreen('f-lesson'); };
+    list.appendChild(el);
+  });
+}
+
+function renderLesson(){
+  const m=mods.find(x=>x.id===curMod);
+  const les=m.lessons[curLes];
+  const d=isDone(m.id,curLes);
+
+  document.getElementById('les-topbar').innerHTML=`
+    <button class="back-icon" onclick="showFScreen('f-module');renderModule()">←</button>
+    <div class="topbar-info">
+      <div class="topbar-mod" style="color:${m.color}">${m.title}</div>
+      <div class="topbar-title">${les.t}</div>
+    </div>
+    ${d?'<span style="color:#1E8449;font-size:20px">✅</span>':''}`;
+
+  const nav=document.getElementById('les-nav'); nav.innerHTML='';
+  m.lessons.forEach((_,i)=>{
+    const btn=document.createElement('button'); btn.className='nav-pill';
+    btn.textContent=(isDone(m.id,i)?'✓ ':'')+`${i+1}`;
+    btn.style.background=i===curLes?m.color:isDone(m.id,i)?'#1E1E2E':'#141420';
+    btn.style.color=i===curLes?'#fff':isDone(m.id,i)?'#888':'#444';
+    btn.onclick=()=>{ curLes=i; renderLesson(); window.scrollTo(0,0); };
+    nav.appendChild(btn);
+  });
+
+  let html='';
+  les.c.forEach(bl=>{
+    if(bl.b==='intro') html+=`<p class="block-intro" style="border-left-color:${m.color}">${bl.v}</p>`;
+    else if(bl.b==='h2') html+=`<h3 class="block-h2">— ${bl.v}</h3>`;
+    else if(bl.b==='p') html+=`<p class="block-p">${bl.v}</p>`;
+    else if(bl.b==='cle') html+=`<div class="block-cle" style="background:${m.color}18;border:1px solid ${m.color}44">
+      <div class="block-cle-lbl" style="color:${m.color}">💡 Insight clé</div>
+      <p>"${bl.v}"</p></div>`;
+  });
+
+  html+=`<div class="temo-block">
+    <div class="temo-lbl">🎙️ Témoignage de Farod</div>
+    <blockquote>"${les.temo.t}"</blockquote>
+    <div class="temo-author">— ${les.temo.a}</div>
+  </div>`;
+
+  html+=`<div class="motiv-block"><div style="font-size:28px;margin-bottom:14px">⚡</div><p>${les.motiv}</p></div>`;
+
+  html+=`<div class="ex-block"><div class="ex-block-title">📝 Exercices pratiques</div>`;
+  les.ex.forEach((ex,ei)=>{
+    html+=`<div style="margin-bottom:32px"><div class="ex-title">${ex.t}</div><p class="ex-desc">${ex.d}</p>`;
+    if(ex.q.length>0){
+      ex.q.forEach((q,qi)=>{
+        html+=`<div class="q-label">${q}</div><textarea class="q-ta" placeholder="Écris ta réponse ici..."></textarea>`;
+      });
+    } else {
+      html+=`<textarea class="q-ta" style="min-height:130px" placeholder="Écris ta réflexion ici..."></textarea>`;
+    }
+    html+=`</div>`;
+  });
+  html+=`</div>`;
+
+  if(!d){
+    html+=`<button class="btn-done" style="background:${m.color};color:#fff" onclick="markDone(${m.id},${curLes});renderLesson()">✓ Leçon terminée</button>`;
+  } else {
+    html+=`<div class="done-badge">✅ Leçon complétée</div>`;
+  }
+  if(curLes<m.lessons.length-1){
+    html+=`<button class="btn-next" onclick="curLes++;renderLesson();window.scrollTo(0,0)">Leçon suivante →</button>`;
+  } else {
+    html+=`<button class="btn-next" style="color:${GOLD};border-color:${m.color}44" onclick="showFScreen('f-module');renderModule()">← Retour au module</button>`;
+  }
+
+  document.getElementById('les-body').innerHTML=html;
+}
+</script>
+</body>
+</html>
